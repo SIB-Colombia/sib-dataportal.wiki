@@ -11,7 +11,7 @@ The next guide indicates the steps to follow to generate required information fo
 
 The Java application that incorporates the required libraries for execution can be downloading from:
 
-    http://sib-dataportal.googlecode.com/files/portal-index-jar-withdependencies.zip
+    https://sib-dataportal.googlecode.com/files/portal-index-jar-with-dependencies.zip
 
 ### 2. SETTINGS CONNECTION TO DATABASE
 
