@@ -17,6 +17,7 @@ You need to check if the distribution table is in your database, if doesn´t exi
 **distribution.sql**
 
 It must make the following changes:
+
     alter table common_name MODIFY iso_language_code char(3);
     alter table common_name alter iso_language_code set default 'spa';
     alter table remote_concept alter id_type set default 0;
