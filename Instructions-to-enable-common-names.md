@@ -8,7 +8,7 @@ You need the following files:
 If you don´t have the files or you want a new version of them, please run the next script in Catalog of Life database.
 **creating_files.sql**
 
-Now you need to put the files in the folder **C:/Temp**.
+Now you need to put the files in the folder **C:/Temp** or change in **import_data.sql** file the path.
 
 The next step is create and load data in a temporal tables, for that run the next script
 **import_data.sql**
