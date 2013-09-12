@@ -17,10 +17,10 @@ You need to check if the distribution table is in your database, if doesn´t exi
 **distribution.sql**
 
 It must make the following changes:
-**alter table common_name MODIFY iso_language_code char(3);**
-**alter table common_name alter iso_language_code set default 'spa';**
-**alter table remote_concept alter id_type set default 0;**
-**delete from col_taxa where rank in ('form', 'subspecies','variety');**
+    alter table common_name MODIFY iso_language_code char(3);
+    alter table common_name alter iso_language_code set default 'spa';
+    alter table remote_concept alter id_type set default 0;
+    delete from col_taxa where rank in ('form', 'subspecies','variety');
 
 Now you need to run the next script, which create all the information in the tables taxon_concept, taxon_name, remote_concept and common_name
 **index.sql**
