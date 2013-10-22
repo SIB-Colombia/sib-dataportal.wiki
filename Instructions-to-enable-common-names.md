@@ -1,33 +1,19 @@
-You need the following files:
-* distribution.txt
-* families.txt
-* publication.txt
-* taxonomy.txt
-* vernacular.txt
+### INTRODUCTION ###
 
-If you don´t have the files or you want a new version of them, please run the next script in Catalog of Life database.
-**creating_files.sql**
+The current indexing system of GBIF doesn´t create automatically required information in the table common_name for the search by common names. Compiling and running the following scripts will generate the missing information.
 
-Now you need to put the files in the folder **C:/Temp** or change in **import_data.sql** file the path.
+###FILES###
+For this process is necessary the following files:
 
-The next step is create and load data in a temporal tables, for that run the next script
-**import_data.sql**
+- catalogue_of_life_common_name.txt (In this file you can find the common names in spanish and english).
+- generate_table_catalogue_of_life_common_name.sql
+- generate_common_names.sql
 
-You need to check if the distribution table is in your database, if doesn´t exist please run the next script to create this one
-**distribution.sql**
+If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file extract_data.sql to extract the desired common names.
 
-It must make the following changes:
-
-    alter table common_name MODIFY iso_language_code char(3);
-    alter table common_name alter iso_language_code set default 'spa';
-    alter table remote_concept alter id_type set default 0;
-    delete from col_taxa where rank in ('form', 'subspecies','variety');
-
-Now you need to run the next script, which create all the information in the tables taxon_concept, taxon_name, remote_concept and common_name
-**index.sql**
-
-It must run the next script
-**updates.sql**
-
-And finally it must update is_nub_concept value in the taxon_concept table for the new records
-**update portal.taxon_concept as tc, portal.common_name set is_nub_concept = 1 where tc.id = taxon_concept_id;**
+###RUNNING###
+1. You need to put the file catalogue_of_life_common_name.txt in the folder C:/Temp.
+2. Create and load data in a temporal tables, for that run the next script generate_table_catalogue_of_life_common_name.sql
+3. Now you need to run the script generate_common_names.sql, which create a procedure that create all the information in the table common_name.
+4. Call the procedure with the following instruction:
+call generate_common_names();
