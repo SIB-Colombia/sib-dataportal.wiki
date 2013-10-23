@@ -9,7 +9,7 @@ For this process is necessary the following files:
 - generate_table_catalogue_of_life_common_name.sql
 - generate_common_names.sql
 
-If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file extract_data.sql to extract the desired common names.
+If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file **extract_data.sql** to extract the desired common names.
 
 ###RUNNING###
 1. You need to put the file **catalogue_of_life_common_name.txt** in the folder **C:/Temp** or change in **generate_table_catalogue_of_life_common_name.sql** file the path.
