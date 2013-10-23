@@ -8,6 +8,7 @@ For this process is necessary the following files:
 - catalogue_of_life_common_name.txt (In this file you can find the common names in spanish and english).
 - generate_table_catalogue_of_life_common_name.sql
 - generate_common_names.sql
+- extract_data.sql
 
 If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file **extract_data.sql** to extract the desired common names.
 
