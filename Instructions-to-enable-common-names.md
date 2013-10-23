@@ -12,7 +12,7 @@ For this process is necessary the following files:
 If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file extract_data.sql to extract the desired common names.
 
 ###RUNNING###
-1. You need to put the file catalogue_of_life_common_name.txt in the folder C:/Temp or change in **generate_table_catalogue_of_life_common_name.sql** file the path.
+1. You need to put the file **catalogue_of_life_common_name.txt** in the folder **C:/Temp** or change in **generate_table_catalogue_of_life_common_name.sql** file the path.
 2. Create and load data in a temporal tables, for that run the next script **generate_table_catalogue_of_life_common_name.sql**
 3. Now you need to run the script **generate_common_names.sql**, which create a procedure that create all the information in the table common_name.
 4. Call the procedure with the following instruction:
