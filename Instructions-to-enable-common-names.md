@@ -18,4 +18,4 @@ If you need common names in others language, first you need to install the catal
 3. Now you need to run the script **generate_common_names.sql**, which create a procedure that create all the information in the table **common_name**.
 4. Call the procedure with the following instruction:
 
-    call generate_common_names();
+    **call generate_common_names();**
