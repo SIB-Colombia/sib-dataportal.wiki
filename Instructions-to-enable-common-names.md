@@ -11,6 +11,7 @@ For this process is necessary the following files:
 - extract_data.sql
 
 You can download those files in _**https://code.google.com/p/sib-dataportal/downloads/detail?name=common%20names.zip&can=2&q=#makechanges**_. 
+
 If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file **extract_data.sql** to extract the desired common names.
 
 ###RUNNING###
