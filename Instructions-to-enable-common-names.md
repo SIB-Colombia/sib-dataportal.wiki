@@ -17,4 +17,5 @@ If you need common names in others language, first you need to install the catal
 2. Create and load data in a temporal tables, for that run the next script **generate_table_catalogue_of_life_common_name.sql**
 3. Now you need to run the script **generate_common_names.sql**, which create a procedure that create all the information in the table **common_name**.
 4. Call the procedure with the following instruction:
-**call generate_common_names();**
+
+    call generate_common_names();
