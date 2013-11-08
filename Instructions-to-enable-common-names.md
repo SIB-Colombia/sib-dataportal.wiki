@@ -20,14 +20,9 @@ If you need common names in others language, first you need to install the catal
 1. Run the following files: create_records.sql and index_taxon_concept.sql. 
 2. Call the procedure index_taxon_concept() with the instruction **call index_taxon_concept();**
 3. You need to put the file **catalogue_of_life_common_name.txt** in the folder **C:/Temp** or change in 
-
 **generate_table_catalogue_of_life_common_name.sql** file the path.
-
 4. Create and load data in a temporal tables, for that run the next script 
-
 **generate_table_catalogue_of_life_common_name.sql**
-
 5. Now you need to run the script **generate_common_names.sql**, which create a procedure that create all the information in the table **common_name**.
-
 6. Call the procedure with the following instruction:
     **call generate_common_names();**
