@@ -12,7 +12,7 @@ For this process is necessary the following files:
 - create records.sql
 - index taxon_concept.sql
 
-You can download those files in _https://code.google.com/p/sib-dataportal/downloads/detail?name=common_names.zip&can=2&q=. 
+You can download those files in **https://code.google.com/p/sib-dataportal/downloads/detail?name=common_names.zip&can=2&q=**. 
 
 If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file **extract_data.sql** to extract the desired common names.
 
