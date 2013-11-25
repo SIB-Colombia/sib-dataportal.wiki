@@ -1,4 +1,3 @@
-
 ### INTRODUCTION ###
 
 The current indexing system of GBIF doesn´t create automatically required information in the table common_name for the search by common names. Compiling and running the following scripts will generate the missing information.
@@ -14,7 +13,7 @@ For this process is necessary the following files:
 - index taxon_concept.sql
 - is_nub_concept.sql
 
-You can download those files in _**https://code.google.com/p/sib-dataportal/downloads/detail?name=common_names.zip&can=2&q=**. 
+You can download those files in [https://code.google.com/p/sib-dataportal/downloads/detail?name=common_names.zip&can=2&q=](https://code.google.com/p/sib-dataportal/downloads/detail?name=common_names.zip&can=2&q=). 
 
 If you need common names in others language, first you need to install the catalogue of life database and then you must modify the file **extract_data.sql** to extract the desired common names.
 
