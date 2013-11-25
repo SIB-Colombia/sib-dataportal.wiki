@@ -35,7 +35,7 @@ You need to put the file **catalogue_of_life_common_name.txt** in the folder **C
 
 Create and load data in a temporal tables, for that run the next script 
 
-    **generate_table_catalogue_of_life_common_name.sql**
+    generate_table_catalogue_of_life_common_name.sql
 
 Now you need to run the script **generate_common_names.sql**, which create a procedure that create all the 
 information in the table **common_name**.
