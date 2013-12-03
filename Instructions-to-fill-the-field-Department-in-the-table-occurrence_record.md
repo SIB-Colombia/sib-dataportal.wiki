@@ -1,6 +1,10 @@
 ## INTRODUCTION ##
 
-The current indexing system of GBIF doesn´t create automatically required information in the table occurrence_record for consult the departments. Compiling and running the following scripts will generate the missing information.
+Before start this process is necessary run the following sentence:
+
+alter table occurrence_record add iso_department_code_calculated varchar(255);
+
+The current indexing system of GBIF doesn´t create automatically required information in the table occurrence_record for consult the calculated departments. Compiling and running the following scripts will generate the missing information.
 
 **Client** */SHPDepartamentos/src/client/Client*
 
