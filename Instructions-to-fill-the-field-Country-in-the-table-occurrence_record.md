@@ -1,6 +1,10 @@
 ## INTRODUCTION ##
 
-The current indexing system of GBIF doesn´t create automatically required information in the table occurrence_record for consult the countries. Compiling and running the following scripts will generate the missing information.
+Before start this process is necessary run the following sentence:
+
+alter table occurrence_record add iso_country_code_calculated varchar(255);
+
+The current indexing system of GBIF doesn´t create automatically required information in the table occurrence_record for consult the calculated countries. Compiling and running the following scripts will generate the missing information.
 
 **Client** */SHPPaises/src/client/Client*
 
