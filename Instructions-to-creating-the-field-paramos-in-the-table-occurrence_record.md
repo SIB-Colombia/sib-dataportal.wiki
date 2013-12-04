@@ -10,7 +10,7 @@ The current indexing system of GBIF doesn´t create automatically required infor
 
 ### 1. DOWNLOAD .ZIP FILE ###
 
-The .zip file with the Java application that incorporates the required libraries for execution and the two configuration files can be downloading from:
+The .zip file with the Java application that incorporates the required libraries for execution , the two configuration files and the Paramos shapefile can be downloading from:
 
 [https://code.google.com/p/sib-dataportal/downloads/detail?name=SHPParamos.zip](https://code.google.com/p/sib-dataportal/downloads/detail?name=SHPParamos.zip)
 
@@ -45,7 +45,7 @@ Look for the file client_config.xml that is in the root.
 
 In this file change the path of the file.
 
-    <shape path="C://Users//PC 2//Desktop//Paramos_2012//Paramos_100K_2012.shp">
+    <shape path="C://Users//PC 2//Desktop//Paramos_2012//Paramos_100K_2012_wgs84.shp">
 
 It is important that the client_config.xml file must be in the same folder where is SHPParamos.jar otherwise the application cannot found the parameters for access to database. 
 
