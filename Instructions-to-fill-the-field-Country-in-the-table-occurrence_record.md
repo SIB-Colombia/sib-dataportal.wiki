@@ -2,11 +2,11 @@
 
 Before start this process is necessary run the following sentence:
 
-alter table occurrence_record add iso_country_code_calculated varchar(255);
+    alter table occurrence_record add iso_country_code_calculated varchar(255);
 
 The current indexing system of GBIF doesn´t create automatically required information in the table occurrence_record for consult the calculated countries. Compiling and running the following scripts will generate the missing information.
 
-**Client** */SHPPaises/src/client/Client*
+    **Client** */SHPPaises/src/client/Client*
 
 ### 1. DOWNLOAD .ZIP FILE ###
 
@@ -20,15 +20,15 @@ To connect to database is necessary unzip the file SHPPaises.zip for change the 
 
 First expand the file with your zip management favorite tool, in UNIX you can execute the command:
 
-unzip SHPPaises.zip -d SHPPaises
+    unzip SHPPaises.zip -d SHPPaises
 
 Look for the file server_config.xml that is in the root.
 
 In this file change the connection network with the correct direction where is the database, database name,  user name and connection password.
 
-<database name="portal" ip_addr="localhost" port="3306">
-<user name="server">root
-<password user="server">password
+    <database name="portal" ip_addr="localhost" port="3306">
+    <user name="server">root
+    <password user="server">password
 
 It is important that the server_config.xml file must be in the same folder where is SHPPaises.jar otherwise the application cannot found the parameters for access to database.
 
@@ -39,13 +39,13 @@ To use the shapefile is necessary unzip the file SHPPaises.zip for change the co
 
 First expand the file with your zip management favorite tool, in UNIX you can execute the command:
 
-unzip SHPPaises.zip -d SHPPaises
+    unzip SHPPaises.zip -d SHPPaises
 
 Look for the file client_config.xml that is in the root.
 
 In this file change the path of the file.
 
-<shape path="C://Users//PC 2//Desktop//Paises//10m_admin_0_countries.shp">
+    <shape path="C://Users//PC 2//Desktop//Paises//10m_admin_0_countries.shp">
 
 It is important that the client_config.xml file must be in the same folder where is SHPPaises.jar otherwise the application cannot found the parameters for access to database. 
 
@@ -55,7 +55,7 @@ It is necessary that the database and MySql services are active.
 
 Java command to execute the application:
 
-java -jar SHPPaises.jar
+    java -jar SHPPaises.jar
 
 
 Where SHPPaises.jar is the file that contains all the libraries and required classes.
