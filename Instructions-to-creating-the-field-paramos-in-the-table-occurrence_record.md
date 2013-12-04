@@ -12,7 +12,7 @@ The current indexing system of GBIF doesn´t create automatically required infor
 
 The .zip file with the Java application that incorporates the required libraries for execution , the two configuration files and the Paramos shapefile can be downloading from:
 
-[https://code.google.com/p/sib-dataportal/downloads/detail?name=SHPParamos.zip](https://code.google.com/p/sib-dataportal/downloads/detail?name=SHPParamos.zip)
+[https://sib-dataportal.googlecode.com/files/SHPParamos.zip](https://sib-dataportal.googlecode.com/files/SHPParamos.zip)
 
 ### 2. SETTINGS CONNECTION TO DATABASE ###
 
