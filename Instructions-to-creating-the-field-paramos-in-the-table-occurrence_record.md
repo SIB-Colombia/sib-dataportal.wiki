@@ -4,11 +4,11 @@ Before start this process is necessary run the following sentence:
 
     alter table occurrence_record add paramo varchar(255);
 
-and the table_paramo.sql file that is in the root of SHPParamos.zip.
+and the **table_paramo.sql** file that is in the root of SHPParamos.zip.
 
 The current indexing system of GBIF doesn´t create automatically required information in the table occurrence_record for consult the 'paramos'. Compiling and running the following scripts will generate the missing information.
 
-    **Client** */SHPParamos/src/client/Client*
+    Client /SHPParamos/src/client/Client
 
 ### 1. DOWNLOAD .ZIP FILE ###
 
