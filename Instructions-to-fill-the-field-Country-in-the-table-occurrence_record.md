@@ -10,7 +10,7 @@ The current indexing system of GBIF doesn´t create automatically required infor
 
 ### 1. DOWNLOAD .ZIP FILE ###
 
-The .zip file with the Java application that incorporates the required libraries for execution, the two configuration files and the Countries shapefile can be downloading from:
+The .zip file with the Java application that incorporates the required libraries for execution, the two configuration files and the Countries ShapeFile can be downloaded from:
 
 [https://sib-dataportal.googlecode.com/files/SHPPaises.zip](https://sib-dataportal.googlecode.com/files/SHPPaises.zip "https://sib-dataportal.googlecode.com/files/SHPPaises.zip")
 
