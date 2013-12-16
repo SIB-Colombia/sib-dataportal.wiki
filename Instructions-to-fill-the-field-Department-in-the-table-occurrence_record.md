@@ -10,9 +10,9 @@ The current indexing system of GBIF doesn´t create automatically required infor
 
 ### 1. DOWNLOAD .ZIP FILE ###
 
-The .zip file with the Java application that incorporates the required libraries for execution, the two configuration files and the Department shapefile can be downloading from:
+The .zip file with the Java application that incorporates the required libraries for execution, the two configuration files and the Department ShapeFile can be downloaded from:
 
-[https://code.google.com/p/sib-dataportal/downloads/detail?name=SHPDepartamentos.zip](https://code.google.com/p/sib-dataportal/downloads/detail?name=SHPDepartamentos.zip "https://code.google.com/p/sib-dataportal/downloads/detail?name=SHPDepartamentos.zip")
+[https://sib-dataportal.googlecode.com/files/SHPDepartamentos.zip](https://sib-dataportal.googlecode.com/files/SHPDepartamentos.zip "https://sib-dataportal.googlecode.com/files/SHPDepartamentos.zip")
 
 
 ### 2. SETTINGS CONNECTION TO DATABASE ###
