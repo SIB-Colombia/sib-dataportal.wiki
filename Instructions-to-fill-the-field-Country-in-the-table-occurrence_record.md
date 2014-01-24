@@ -12,7 +12,7 @@ The current indexing system of GBIF doesn´t create automatically required infor
 
 The .zip file with the Java application that incorporates the required libraries for execution, the two configuration files and the Countries ShapeFile can be downloaded from:
 
-[https://sib-dataportal.googlecode.com/files/SHPPaises.zip](https://sib-dataportal.googlecode.com/files/SHPPaises.zip "https://sib-dataportal.googlecode.com/files/SHPPaises.zip")
+[https://s3.amazonaws.com/IPT/dataportal/tools/SHPPaises.zip](https://s3.amazonaws.com/IPT/dataportal/tools/SHPPaises.zip "https://s3.amazonaws.com/IPT/dataportal/tools/SHPPaises.zip")
 
 ### 2. SETTINGS CONNECTION TO DATABASE ###
 
