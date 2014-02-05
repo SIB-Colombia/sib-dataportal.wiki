@@ -6,7 +6,8 @@ The current indexing system of GBIF doesn´t create automatically required infor
 For this process is necessary the following files:
 
     - catalogue_of_life_common_name.txt (In this file you can find the common names in spanish and english).
-    - generate_table_catalogue_of_life_common_name.sql
+    - common_name.txt (In this file you can find common names in spanish)
+    - create_tables.sql
     - generate_common_names.sql
     - extract_data.sql
     - create records.sql
@@ -31,11 +32,11 @@ Run the following file:
 
     is_nub_concept.sql
 
-You need to put the file **catalogue_of_life_common_name.txt** in the folder **C:/Temp** or change in **generate_table_catalogue_of_life_common_name.sql** file the path.
+You need to put the file **catalogue_of_life_common_name.txt**, **language.txt** and **common_name.txt** in the folder **C:/Temp** or change in **create_tables.sql** file the path.
 
 Create and load data in a temporal tables, for that run the next script 
 
-    generate_table_catalogue_of_life_common_name.sql
+    create_tables.sql
 
 Now you need to run the script **generate_common_names.sql**, which create a procedure that create all the 
 information in the table **common_name**.
