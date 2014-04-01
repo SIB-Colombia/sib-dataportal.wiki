@@ -7,6 +7,8 @@ So after adding the "new biodatasource" manually in the HIT, updating the metada
 
 Here is where there are less problems, since the new entry of the resource and the publisher  will be required. Just try to keep this first entry as the main entry when the data of the publihser and the provider starts to duplicate in the next cases
 
+#### Updating publisher
+
 The following query will bring the list of publishers, so can know the id of the new publisher:
 
     select id, name, deleted from data_provider;
@@ -20,7 +22,7 @@ Example:
 |  **3** |** CIAT**         | **NULL  **              |
 
 
-#### Adding GBIF UUID to publisher
+**Adding GBIF UUID to publisher**
 
 Get the publisher UUID from the GBIF portal and update it
 
@@ -28,14 +30,15 @@ Example, get UUID from CIAT in the URL http://www.gbif.org/publisher/fee3882f-53
 
     update data_provider set uuid="fee3882f-5360-4f01-a1ca-767c48fa629c" where id=3;
 
-#### Adding logo to publisher
+**Adding logo to publisher**
 
     update data_resource set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
 
+#### Updating resource
 
-The following query will bring the list of publishers, so can know the id of the new publisher:
+The following query will bring the list of publishers, so can know the id of the new resource:
 
-    select id, name, deleted from data_resource;
+    select id, name, data_provider_id,  deleted from data_resource;
 
 Example:
 
@@ -48,14 +51,14 @@ Example:
 
 
 
-#### Adding GBIF UUID to resource
+**Adding GBIF UUID to resource**
 
 Get the resource UUID from the GBIF portal and update it
 
     update data_resource set gbif_registry_uuid="fee3882f-5360-4f01-a1ca-767c48fa629c" where id=4;
 
 
-#### Adding logo to resource
+**Adding logo to resource**
      update data_resource set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
 
 
@@ -79,4 +82,3 @@ In this example the publisher with id=6 is duplicated
     update data_provider set deleted=now() where id =46;
 
 ### CASE 3: When there is an update of an existing resource
-
