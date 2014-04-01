@@ -1,38 +1,82 @@
-
 Now that GBIF Registry is shouted down there is problems we got the [issue 134](https://github.com/SIB-Colombia/sib-dataportal/issues/134). Here there are some help how to handle the data integrity problems
 
 
-### When there is a new resource of an existing publisher
+So after adding the "new biodatasource" manually in the HIT, updating the metadata and synchronizing the data, in the table _data_resource_ and _data_provider_
 
-#### Replacing id of publisher in _data_resource_
+### CASE 1: When there is new resource of new publisher 
 
+Here is where there are less problems, since the new entry of the resource and the publisher  will be required. Just try to keep this first entry as the main entry when the data of the publihser and the provider starts to duplicate in the next cases
+
+The following query will bring the list of publishers, so can know the id of the new publisher:
+
+    select id, name, deleted from data_provider;
+
+Example:
 
 | id | name                                                                           | deleted             |
 |----|--------------------------------------------------------------------------------|---------------------|
 |  1 | GBIF Data portal                                                               | NULL                |
-|  2 | Universidad del Valle                                                          | NULL                |
-|  3 | Instituto de Investigación de Recursos Biológicos Alexander von Humboldt       | NULL                |
-|  4 | Federación Nacional de Cafeteros de Colombia                                   | NULL                |
-|  5 | Fundación Pro-Sierra Nevada de Santa Marta                                     | NULL                |
-|  6 | Universidad del Valle                                                          | NULL                |
+|  2 | Instituto Humboldt                                                         | NULL                |
+|  **3** |** CIAT**         | **NULL  **              |
+
+
+#### Adding GBIF UUID to publisher
+
+Get the publisher UUID from the GBIF portal and update it
+
+Example, get UUID from CIAT in the URL http://www.gbif.org/publisher/fee3882f-5360-4f01-a1ca-767c48fa629c
+
+    update data_provider set uuid="fee3882f-5360-4f01-a1ca-767c48fa629c" where id=3;
+
+#### Adding logo to publisher
+
+    update data_resource set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
+
+
+The following query will bring the list of publishers, so can know the id of the new publisher:
+
+    select id, name, deleted from data_resource;
+
+Example:
+
+| id | name                                                                                                                                                                                           | data_provider_id | deleted             |
+|----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------|
+|  1 | GBIF Data portal Derived Taxonomy                                                                                                                                                              |                1 | NULL                |
+|  2 | Colección Herbario Federico Medem Bogotá - FMB                                                                                                                                                 |                2 | NULL                |
+|  3 | Coleccion de sonidos ambientales                                                                                                                                                               |                2 | NULL                |
+|  **4** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **3** | **NULL**                |
 
 
 
+#### Adding GBIF UUID to resource
+
+Get the resource UUID from the GBIF portal and update it
+
+    update data_resource set gbif_registry_uuid="fee3882f-5360-4f01-a1ca-767c48fa629c" where id=4;
+
+
+#### Adding logo to resource
+     update data_resource set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
+
+
+### CASE 2: When there is a new resource of an existing publisher
+
+#### Looking for duplicated publisher
+
+
+In this example the publisher with id=6 is duplicated
+
+#### Replacing id of publisher in _data_resource_
+
+    update occurrence_record set data_provider_id=14 where data_provider_id=46;
+    update raw_occurrence_record set data_provider_id=14 where data_provider_id=46;
 
 #### Replacing id of publisher and resource 
 
-#### Adding GBIF UUID to resource
 
 #### Mark duplicated publisher as deleted 
 
     update data_provider set deleted=now() where id =46;
 
-
-### When there is a new resource of a new publisher
-
-
-
-#### Adding GBIF UUID and logo to publisher
-
-
+### CASE 3: When there is an update of an existing resource
 
