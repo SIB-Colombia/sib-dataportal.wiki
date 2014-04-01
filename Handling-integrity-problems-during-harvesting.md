@@ -19,7 +19,7 @@ Example:
 |----|--------------------------------------------------------------------------------|---------------------|
 |  1 | GBIF Data portal                                                               | NULL                |
 |  2 | Instituto Humboldt                                                         | NULL                |
-|  **3** |** CIAT**         | **NULL  **              |
+|  **3** | **CIAT**         | **NULL**              |
 
 
 **Adding GBIF UUID to publisher**
@@ -32,7 +32,7 @@ Example, get UUID from CIAT in the URL http://www.gbif.org/publisher/fee3882f-53
 
 **Adding logo to publisher**
 
-    update data_resource set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
+    update data_provider set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
 
 #### Updating resource
 
@@ -65,15 +65,49 @@ Get the resource UUID from the GBIF portal and update it
 
 ### CASE 2: When there is a new resource of an existing publisher
 
-#### Looking for duplicated publisher
+
+**Looking for duplicated publisher**
+
+Using the following query the duplicated record of the publisher can be noticed
+
+     select id, name, deleted from data_provider;
+
+| id | name                                                                           | deleted             |
+|----|--------------------------------------------------------------------------------|---------------------|
+|  1 | GBIF Data portal                                                               | NULL                |
+|  2 | Instituto Humboldt                                                         | NULL                |
+|  **3** | **CIAT**         | **NULL**              |
+|  4 | Universidad del Valle                                                         | NULL                |
+|  5 | Universidad de Antioquía                                                      | NULL                |
+|  **6** | **CIAT**         | **NULL**              |
+
+In this example the publisher with _id=6_ is duplicated with the _id=3_
 
 
-In this example the publisher with id=6 is duplicated
+Using the following query the misplaced _data_provider_id_ of the resource can be noticed
 
-#### Replacing id of publisher in _data_resource_
+     select id, name, deleted from data_provider;
 
-    update occurrence_record set data_provider_id=14 where data_provider_id=46;
-    update raw_occurrence_record set data_provider_id=14 where data_provider_id=46;
+
+| id | name                                                                                                                                                                                           | data_provider_id | deleted             |
+|----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------|
+|  1 | GBIF Data portal Derived Taxonomy                                                                                                                                                              |                1 | NULL                |
+|  2 | Colección Herbario Federico Medem Bogotá - FMB                                                                                                                                                 |                2 | NULL                |
+|  3 | Coleccion de sonidos ambientales                                                                                                                                                               |                2 | NULL                |
+|  **4** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **3** | **NULL**                |
+|   |  (several other resources)                                                                                                                          |                |               |
+|  **10** |  **A geographic distribution database of Cajanus**                                                                                                                           |                **6** | **NULL**                |
+
+
+Resource with _id=10_ should be referencing the _data_provider_id=4_ instead of _data_provider_id=6_
+
+
+#### Replacing id of publisher in _data_resource_ 
+
+    update data_resource set data_provider_id=3 where data_provider_id=6;
+
+    update occurrence_record set data_provider_id=3 where data_provider_id=6;
+    update raw_occurrence_record set data_provider_id=3 where data_provider_id=6;
 
 #### Replacing id of publisher and resource 
 
@@ -82,4 +116,12 @@ In this example the publisher with id=6 is duplicated
 
     update data_provider set deleted=now() where id =46;
 
+Then do the same as CASE 1
+
+
+
 ### CASE 3: When there is an update of an existing resource
+
+
+
+Then do the same as CASE 2 and after that the same as CASE 1.
