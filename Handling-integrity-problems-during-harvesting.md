@@ -59,6 +59,7 @@ Get the resource UUID from the GBIF portal and update it
 
 
 **Adding logo to resource**
+
      update data_resource set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
 
 
