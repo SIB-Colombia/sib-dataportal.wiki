@@ -102,16 +102,16 @@ Using the following query the misplaced _data_provider_id_ of the resource can b
 Resource with _id=10_ should be referencing the _data_provider_id=4_ instead of _data_provider_id=6_
 
 
-**Replacing id of publisher in _data_resource_ **
+**Replacing id of publisher in _data_resource_**
 
     update data_resource set data_provider_id=3 where data_provider_id=6;
 
-**Replacing id of publisher in the occurrence record tables **
+**Replacing id of publisher in the occurrence record tables**
 
     update occurrence_record set data_provider_id=3 where data_provider_id=6;
     update raw_occurrence_record set data_provider_id=3 where data_provider_id=6;
 
-**Mark the duplicated publisher as deleted **
+**Mark the duplicated publisher as deleted**
 
     update data_provider set deleted=now() where id =6;
 
