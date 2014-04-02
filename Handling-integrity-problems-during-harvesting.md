@@ -78,6 +78,9 @@ Get UUID from this resource in the URL  http://www.gbif.org/publisher/fee3882f-5
 
 ### CASE 2: When there is a new resource of an existing publisher
 
+Here, the registry of the publisher will be duplicated in the _data_provider_ table.
+
+The following changes must be done:
 
 **Looking for duplicated publisher**
 
@@ -154,5 +157,23 @@ Then do the same as CASE 1
 ### CASE 3: When there is an update of an existing resource
 
 
+Using the following query the duplicated resource can be noticed
+
+     select id, name, deleted from data_resource;
+
+Example:
+
+In this case, a duplicated record of the resource will appear in _data_resource_ table
+| id | name                                                                                                                                                                                           | data_provider_id | deleted             |
+|----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------|
+|  1 | GBIF Data portal Derived Taxonomy                                                                                                                                                              |                1 | NULL                |
+|  2 | Colección Herbario Federico Medem Bogotá - FMB                                                                                                                                                 |                2 | NULL                |
+|  3 | Coleccion de sonidos ambientales                                                                                                                                                               |                2 | NULL                |
+|  **4** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **3** | **NULL**                |
+|   |  (several other resources)                                                                                                                          |                |               |
+|  **10** |  **A geographic distribution database of Cajanus**                                                                                                                           |                **3** | **NULL**                |
+|  **11** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **7** | **NULL**                |
+
+TODO
 
 Then do the same as CASE 2 and after that the same as CASE 1.
