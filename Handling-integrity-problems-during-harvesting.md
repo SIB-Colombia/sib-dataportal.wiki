@@ -3,6 +3,11 @@ Now that GBIF Registry is shouted down there is problems we got the [issue 134](
 
 So after adding the "new biodatasource" manually in the HIT, updating the metadata and synchronizing the data, in the table _data_resource_ and _data_provider_
 
+**NOTE: Please do this steps before running any indexation script**
+
+***
+
+
 ### CASE 1: When there is new resource of new publisher 
 
 Here is where there are less problems, since the new entry of the resource and the publisher  will be required. Just try to keep this first entry as the main entry when the data of the publihser and the provider starts to duplicate in the next cases
@@ -26,11 +31,15 @@ Example:
 
 Get the publisher UUID from the GBIF portal and update it
 
-Example, get UUID from CIAT in the URL http://www.gbif.org/publisher/fee3882f-5360-4f01-a1ca-767c48fa629c
+Example:
+
+Get UUID from CIAT in the URL http://www.gbif.org/publisher/fee3882f-5360-4f01-a1ca-767c48fa629c
 
     update data_provider set uuid="fee3882f-5360-4f01-a1ca-767c48fa629c" where id=3;
 
 **Adding logo to publisher**
+
+Example
 
     update data_provider set logo_url="https://s3.amazonaws.com/IPT/dataportal/logos/ciat.png" where id=3;
 
@@ -55,6 +64,10 @@ Example:
 
 Get the resource UUID from the GBIF portal and update it
 
+Example:
+
+Get UUID from this resource in the URL  http://www.gbif.org/publisher/fee3882f-5360-4f01-a1ca-767c48fa629c
+
     update data_resource set gbif_registry_uuid="fee3882f-5360-4f01-a1ca-767c48fa629c" where id=4;
 
 
@@ -72,6 +85,8 @@ Using the following query the duplicated record of the publisher can be noticed
 
      select id, name, deleted from data_provider;
 
+Example:
+
 | id | name                                                                           | deleted             |
 |----|--------------------------------------------------------------------------------|---------------------|
 |  1 | GBIF Data portal                                                               | NULL                |
@@ -88,6 +103,7 @@ Using the following query the misplaced _data_provider_id_ of the resource can b
 
      select id, name, deleted from data_provider;
 
+Example:
 
 | id | name                                                                                                                                                                                           | data_provider_id | deleted             |
 |----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------|
@@ -104,14 +120,20 @@ Resource with _id=10_ should be referencing the _data_provider_id=4_ instead of 
 
 **Replacing id of publisher in _data_resource_**
 
+Example:
+
     update data_resource set data_provider_id=3 where data_provider_id=6;
 
 **Replacing id of publisher in the occurrence record tables**
+
+Example:
 
     update occurrence_record set data_provider_id=3 where data_provider_id=6;
     update raw_occurrence_record set data_provider_id=3 where data_provider_id=6;
 
 **Mark the duplicated publisher as deleted**
+
+Example:
 
     update data_provider set deleted=now() where id =6;
 
