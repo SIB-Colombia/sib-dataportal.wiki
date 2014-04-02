@@ -164,6 +164,7 @@ Using the following query the duplicated resource can be noticed
 Example:
 
 In this case, a duplicated record of the resource will appear in _data_resource_ table
+
 | id | name                                                                                                                                                                                           | data_provider_id | deleted             |
 |----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------|
 |  1 | GBIF Data portal Derived Taxonomy                                                                                                                                                              |                1 | NULL                |
