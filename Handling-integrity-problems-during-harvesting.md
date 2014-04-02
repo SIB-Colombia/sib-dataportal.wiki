@@ -172,7 +172,7 @@ In this case, a duplicated record of the resource will appear in _data_resource_
 |  3 | Coleccion de sonidos ambientales                                                                                                                                                               |                2 | NULL                |
 |  **4** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **3** | **NULL**                |
 |   |  (several other resources)                                                                                                                          |                |               |
-|  **10** |  **A geographic distribution database of Cajanus**                                                                                                                           |                **3** | **NULL**                |
+|  10 |  A geographic distribution database of Cajanus                                                                                                                           |                3 | NULL                |
 |  **11** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **7** | **NULL**                |
 
 TODO
