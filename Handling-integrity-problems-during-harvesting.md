@@ -10,7 +10,7 @@ So after adding the "new biodatasource" manually in the HIT, updating the metada
 
 ### CASE 1: When there is new resource of new publisher 
 
-Here is where there are less problems, since the new entry of the resource and the publisher  will be required. Just try to keep this first entry as the main entry when the data of the publihser and the provider starts to duplicate in the next cases
+Here is where there are less problems, since the new entry of the resource and the publisher  will be required. Just try to keep this first entry as the main entry when the data of the publisher and the provider, since they starts to duplicate in the cases 2 y 3.
 
 #### Updating publisher
 
