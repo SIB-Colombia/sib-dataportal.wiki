@@ -3,7 +3,7 @@ Now that GBIF Registry is shouted down there is problems we got the [issue 134](
 
 So after adding the "new biodatasource" manually in the HIT, updating the metadata and synchronizing the data, in the table _data_resource_ and _data_provider_
 
-**NOTE: Please do this steps before running any indexation script**
+**NOTE: Please backup database and do this steps before running any indexation script**
 
 ***
 
@@ -150,20 +150,19 @@ Example:
 |  **6** | **CIAT**         | **2014-04-01 19:46:26**              |
 
 
-Then do the same as CASE 1
+Then do the same steps of CASE 1
 
 
 
 ### CASE 3: When there is an update of an existing resource
 
+In this case, a duplicated record of the resource will appear in _data_resource_ table
 
 Using the following query the duplicated resource can be noticed
 
      select id, name, deleted from data_resource;
 
 Example:
-
-In this case, a duplicated record of the resource will appear in _data_resource_ table
 
 | id | name                                                                                                                                                                                           | data_provider_id | deleted             |
 |----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------|
@@ -175,6 +174,21 @@ In this case, a duplicated record of the resource will appear in _data_resource_
 |  10 |  A geographic distribution database of Cajanus                                                                                                                           |                3 | NULL                |
 |  **11** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **7** | **NULL**                |
 
-TODO
+So, the old registry is the _id=4_ new registry is the _id=11_
 
-Then do the same as CASE 2 and after that the same as CASE 1.
+**Mark all the occurrence records of the old registry as deleted**
+
+Example:
+
+    update occurrence_record set deleted=now() where data_resource_id=4;
+    update raw_occurrence_record deleted=now() where data_resource_id=4;
+
+**Update new records with old registry data**
+
+Example:
+
+    update occurrence_record set data_resource_id=4 where data_resource_id=11;
+    update raw_occurrence_record set data_resource_id=4 where data_resource_id=11;
+
+
+Then do the steps of CASE 2 and after that the steps of CASE 1.
