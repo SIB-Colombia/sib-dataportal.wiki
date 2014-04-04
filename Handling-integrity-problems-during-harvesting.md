@@ -1,5 +1,4 @@
-Now that GBIF Registry is shouted down there is problems we got the [issue 134](https://github.com/SIB-Colombia/sib-dataportal/issues/134). Here there are some help how to handle the data integrity problems
-
+Now that GBIF Registry has been shut down there are some problems. We got the [issue 134](https://github.com/SIB-Colombia/sib-dataportal/issues/134). Here you'lle find some tips to assist in handling the data integrity problems.
 
 So after adding the "new biodatasource" manually in the HIT, updating the metadata and synchronizing the data, in the table _data_resource_ and _data_provider_
 
@@ -104,7 +103,7 @@ In this example the publisher with _id=6_ is duplicated with the _id=3_
 
 Using the following query the misplaced _data_provider_id_ of the resource can be noticed
 
-     select id, name, deleted from data_provider;
+     select id, name, data_provider_id, deleted from data_resource;
 
 Example:
 
@@ -160,7 +159,7 @@ In this case, a duplicated record of the resource will appear in _data_resource_
 
 Using the following query the duplicated resource can be noticed
 
-     select id, name, deleted from data_resource;
+     select id, name, data_provider_id, deleted from data_resource;
 
 Example:
 
