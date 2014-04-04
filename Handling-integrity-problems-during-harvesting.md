@@ -189,5 +189,21 @@ Example:
     update occurrence_record set data_resource_id=4 where data_resource_id=11;
     update raw_occurrence_record set data_resource_id=4 where data_resource_id=11;
 
+**Mark new resource registry as deleted**
+
+Example:
+
+    update data_resource set deleted=now() where id =11;
+
+| id | name                                                                                                                                                                                           | data_provider_id | deleted             |
+|----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------|
+|  1 | GBIF Data portal Derived Taxonomy                                                                                                                                                              |                1 | NULL                |
+|  2 | Colección Herbario Federico Medem Bogotá - FMB                                                                                                                                                 |                2 | NULL                |
+|  3 | Coleccion de sonidos ambientales                                                                                                                                                               |                2 | NULL                |
+|  4 |  A geographic distribution database of Mononychellus mites                                                                                                                           |                3 | NULL                |
+|   |  (several other resources)                                                                                                                          |                |               |
+|  10 |  A geographic distribution database of Cajanus                                                                                                                           |                3 | NULL                |
+|  **11** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **7** | **2014-04-01 18:46:26**                |
+
 
 Then do the steps of CASE 2 and after that the steps of CASE 1.
