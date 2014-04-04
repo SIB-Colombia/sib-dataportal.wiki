@@ -1,4 +1,4 @@
-Now that GBIF Registry has been shut down there are some problems. We got the [issue 134](https://github.com/SIB-Colombia/sib-dataportal/issues/134). Here you'lle find some tips to assist in handling the data integrity problems.
+Now that the GBIF Registry has been shut down there are some problems. We got the [issue 134](https://github.com/SIB-Colombia/sib-dataportal/issues/134). Here you'lle find some tips to assist in handling the data integrity problems.
 
 So after adding the "new biodatasource" manually in the HIT, updating the metadata and synchronizing the data, in the table _data_resource_ and _data_provider_
 
