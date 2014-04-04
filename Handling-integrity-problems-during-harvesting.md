@@ -117,7 +117,7 @@ Example:
 |  **10** |  **A geographic distribution database of Cajanus**                                                                                                                           |                **6** | **NULL**                |
 
 
-Resource with _id=10_ should be referencing the _data_provider_id=4_ instead of _data_provider_id=6_
+Resource with _id=10_ should be referencing the _data_provider_id=3_ instead of _data_provider_id=6_
 
 
 **Replacing id of publisher in _data_resource_**
