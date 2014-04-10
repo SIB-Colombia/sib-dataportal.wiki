@@ -180,7 +180,7 @@ So, the old registry is the _id=4_ new registry is the _id=11_
 Example:
 
     update occurrence_record set deleted=now() where data_resource_id=4;
-    update raw_occurrence_record deleted=now() where data_resource_id=4;
+    update raw_occurrence_record set deleted=now() where data_resource_id=4;
 
 **Update new records with old registry data**
 
