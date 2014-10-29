@@ -79,6 +79,7 @@ Get UUID from this resource in the URL  http://www.gbif.org/publisher/fee3882f-5
 
 Here, the registry of the publisher will be duplicated in the _data_provider_ table.
 
+#### Manually
 The following changes must be done:
 
 **Looking for duplicated publisher**
@@ -148,6 +149,8 @@ Example:
 |  5 | Universidad de Antioquía                                                      | NULL                |
 |  **6** | **CIAT**         | **2014-04-01 19:46:26**              |
 
+#### Automatic
+Please check [https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_provider_duplicates.sql](https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_provider_duplicates.sql)
 
 Then do the same steps of CASE 1
 
@@ -156,7 +159,7 @@ Then do the same steps of CASE 1
 ### CASE 3: When there is an update of an existing resource
 
 In this case, a duplicated record of the resource will appear in _data_resource_ table
-
+### Manually
 Using the following query the duplicated resource can be noticed
 
      select id, name, data_provider_id, deleted from data_resource;
@@ -205,5 +208,8 @@ Example:
 |  10 |  A geographic distribution database of Cajanus                                                                                                                           |                3 | NULL                |
 |  **11** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **7** | **2014-04-01 18:46:26**                |
 
+
+### Automatic 
+Please check [https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_resource_duplicates.sql](https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_resource_duplicates.sql)
 
 Then do the steps of CASE 2 and after that the steps of CASE 1.
