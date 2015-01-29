@@ -7,6 +7,16 @@ So after adding the "new biodatasource" manually in the HIT, updating the metada
 ***
 
 
+
+
+## Automatic method
+
+Just run [https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_resource_duplicates.sql](https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_resource_duplicates.sql)
+
+## Manual method
+
+Please follow the next steps according to the case:
+
 ### CASE 1: When there is new resource of new publisher 
 
 Here is where there are less problems, since the new entry of the resource and the publisher  will be required. Just try to keep this first entry as the main entry when the data of the publisher and the provider, since they starts to duplicate in the cases 2 y 3.
@@ -208,8 +218,5 @@ Example:
 |  10 |  A geographic distribution database of Cajanus                                                                                                                           |                3 | NULL                |
 |  **11** |  **A geographic distribution database of Mononychellus mites**                                                                                                                           |                **7** | **2014-04-01 18:46:26**                |
 
-
-### Automatic 
-Please check [https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_resource_duplicates.sql](https://github.com/SIB-Colombia/sib-dataportal/blob/master/portal-web/db/util/data_resource_duplicates.sql)
 
 Then do the steps of CASE 2 and after that the steps of CASE 1.
